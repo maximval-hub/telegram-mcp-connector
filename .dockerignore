@@ -1,0 +1,15 @@
+node_modules
+dist
+preview
+.git
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db*
+*.session*
+tdlib
+*.log
+data
+qa
+*.zip

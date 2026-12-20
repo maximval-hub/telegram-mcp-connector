@@ -1,0 +1,42 @@
+# Paid configuration. Apply only after explicit owner approval of the current price.
+services:
+  - type: web
+    name: telegram-assistant
+    runtime: docker
+    plan: 1c-2g
+    region: frankfurt
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    disk:
+      name: telegram-private-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: ASSISTANT_API_TOKEN
+        generateValue: true
+      - key: DATA_KEY
+        generateValue: true
+      - key: TDLIB_DATABASE_KEY
+        generateValue: true
+      - key: TELEGRAM_API_ID
+        sync: false
+      - key: TELEGRAM_API_HASH
+        sync: false
+      - key: SENDING_ENABLED
+        value: "false"
+      - key: BITRIX_WEBHOOK_URL
+        sync: false
+      - key: BITRIX_WRITE_ENABLED
+        value: "false"
+      - key: SELF_ONLY
+        value: "true"
+      - key: MCP_API_TOKEN
+        generateValue: true
+      - key: MCP_SENDING_ENABLED
+        value: "false"
